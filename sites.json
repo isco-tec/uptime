@@ -21,6 +21,8 @@
     { "url": "https://kovasauna.com", "body": "kova" },
     { "url": "https://labs.iscovici.com", "body": "iscovici", "allow_hosts": ["iscovici.com"] },
     { "url": "https://intentrun.art", "body": "intentrun" },
-    { "url": "https://api.intentrun.art", "api": true }
+    { "url": "https://api.intentrun.art", "api": true },
+    { "url": "https://social.iscovici.com/auth", "body": "postiz" },
+    { "url": "https://social.iscovici.com/api/auth/can-register", "api": true, "body": "\"register\":false" }
   ]
 }

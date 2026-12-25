@@ -22,6 +22,8 @@
     { "url": "https://labs.iscovici.com", "body": "iscovici", "allow_hosts": ["iscovici.com"] },
     { "url": "https://intentrun.art", "body": "intentrun" },
     { "url": "https://api.intentrun.art", "api": true },
+    { "url": "https://chainleap.vibezilla.games", "body": "chain leap" },
+    { "url": "https://online.chainleap.vibezilla.games/v1/health?deep=1", "api": true, "body": "\"ok\":true" },
     { "url": "https://social.iscovici.com/auth", "body": "postiz" },
     { "url": "https://social.iscovici.com/api/auth/can-register", "api": true, "body": "\"register\":false" }
   ]

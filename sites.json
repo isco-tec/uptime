@@ -14,6 +14,7 @@
     { "url": "https://vibezilla.games", "body": "vibezilla" },
     { "url": "https://api.vibezilla.games", "api": true },
     { "url": "https://neonix.iscovici.com", "body": "neonix" },
+    { "url": "https://neonix-api.iscovici.com/v1/health", "api": true },
     { "url": "https://scorezilla.dev", "body": "scorezilla" },
     { "url": "https://api.scorezilla.dev", "api": true },
     { "url": "https://dashboard.scorezilla.dev", "api": true },

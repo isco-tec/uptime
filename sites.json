@@ -1,9 +1,9 @@
 {
-  "_comment": "Source of truth for expected sites: ~/Code/ccc/infrastructure/domains.md. body = case-insensitive substring that must appear in the response. api=true relaxes status to <500. allow_hosts = extra final hosts allowed after redirects.",
+  "_comment": "Source of truth for expected sites: ~/Code/ccc/infrastructure/domains.md. body = case-insensitive substring that must appear in the response. api=true relaxes status to <500. allow_hosts = extra final hosts allowed after redirects. every_hours = after a pass, wait this long before checking again (a failure is re-checked every run).",
   "sites": [
     { "url": "https://guac-a-mole.iscovici.com", "body": "guac" },
     { "url": "https://app.catalogist.app/healthz", "api": true },
-    { "url": "https://app.catalogist.app/readyz", "api": true, "body": "\"status\":\"ok\"" },
+    { "url": "https://app.catalogist.app/readyz", "api": true, "body": "\"status\":\"ok\"", "every_hours": 6 },
     { "url": "https://commitmentor.app", "body": "commitmentor" },
     { "url": "https://web.commitmentor.app", "body": "commitmentor", "allow_hosts": ["commitmentor.app"] },
     { "url": "https://fermentfulness.com", "body": "ferment" },

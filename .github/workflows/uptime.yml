@@ -22,8 +22,12 @@ jobs:
 
       - name: Run checks
         id: checks
+        env:
+          CHECK_ALL: ${{ github.event_name == 'workflow_dispatch' }}   # a manual run checks everything
         run: |
-          FAILURES_FILE=failures.txt ./scripts/check.sh | tee results.txt || true
+          # when the every_hours sites last passed, kept on gh-pages between runs
+          git fetch -q origin gh-pages && git show origin/gh-pages:last-pass.tsv > last-pass.tsv 2>/dev/null || true
+          STATE_FILE=last-pass.tsv FAILURES_FILE=failures.txt ./scripts/check.sh | tee results.txt || true
 
       - name: Open / close alert issues
         env:
@@ -70,6 +74,7 @@ jobs:
           git worktree add -q pages origin/gh-pages
           git -C pages checkout -qB gh-pages
           ./scripts/render_page.sh results.txt > pages/index.html
-          git -C pages add index.html
+          [ -f last-pass.tsv ] && cp last-pass.tsv pages/last-pass.tsv
+          git -C pages add -A
           git -C pages commit -q -m "status: $(date -u '+%Y-%m-%d %H:%M UTC')" || exit 0
           git -C pages push -q origin gh-pages

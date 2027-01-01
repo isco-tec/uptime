@@ -20,6 +20,11 @@ For each site in [sites.json](sites.json):
 3. **Content sanity** — the response body must contain the brand's expected
    substring (case-insensitive)
 
+Sites with `"every_hours": N` wait N hours after a pass before the next check.
+Catalogist's `/readyz` uses it: each check wakes its Neon database, billed while
+awake. A failure is re-checked on every run until it recovers, and a manual run
+checks everything. The last passes are kept in `last-pass.tsv` on `gh-pages`.
+
 ## Alerting
 
 A failing check opens a GitHub issue (label `uptime`) titled

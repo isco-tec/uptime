@@ -1,7 +1,7 @@
 {
   "_comment": "Source of truth for expected sites: ~/Code/ccc/infrastructure/domains.md. body = case-insensitive substring that must appear in the response. api=true relaxes status to <500. allow_hosts = extra final hosts allowed after redirects. every_hours = after a pass, wait this long before checking again (a failure is re-checked every run).",
   "sites": [
-    { "url": "https://guac-a-mole.iscovici.com", "body": "guac" },
+    { "url": "https://guac-a-mole.vibezilla.games", "body": "guac" },
     { "url": "https://app.catalogist.app/healthz", "api": true },
     { "url": "https://app.catalogist.app/readyz", "api": true, "body": "\"status\":\"ok\"", "every_hours": 6 },
     { "url": "https://commitmentor.app", "body": "commitmentor" },
@@ -14,14 +14,11 @@
     { "url": "https://vibezilla.games", "body": "vibezilla" },
     { "url": "https://api.vibezilla.games", "api": true },
     { "url": "https://neonix.iscovici.com", "body": "neonix" },
-    { "url": "https://neonix-api.iscovici.com", "api": true },
     { "url": "https://scorezilla.dev", "body": "scorezilla" },
     { "url": "https://api.scorezilla.dev", "api": true },
     { "url": "https://dashboard.scorezilla.dev", "api": true },
     { "url": "https://kovasauna.com", "body": "kova" },
     { "url": "https://labs.iscovici.com", "body": "iscovici", "allow_hosts": ["iscovici.com"] },
-    { "url": "https://intentrun.art", "body": "intentrun" },
-    { "url": "https://api.intentrun.art", "api": true },
     { "url": "https://social.iscovici.com/auth", "body": "postiz" },
     { "url": "https://social.iscovici.com/api/auth/can-register", "api": true, "body": "\"register\":false" }
   ]
